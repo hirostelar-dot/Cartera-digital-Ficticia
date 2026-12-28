@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Mi Billetera</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- PANTALLA 1: PRINCIPAL -->
+  <div id="pantallaPrincipal" class="pantalla">
+    <header>
+      <h1>Mi Billetera</h1>
+      <button id="btnReiniciar" class="btn-icono" title="Reiniciar saldo">↺</button>
+    </header>
+
+    <main>
+      <section class="tarjeta-saldo">
+        <span class="etiqueta">Saldo disponible</span>
+        <div id="saldoDisplay" class="monto-grande">$0.00</div>
+      </section>
+
+      <section class="acciones">
+        <button id="btnAbrirSumar" class="btn-accion sumar">+ Sumar</button>
+        <button id="btnAbrirRestar" class="btn-accion restar">- Restar</button>
+      </section>
+
+      <section class="historial-contenedor">
+        <h2>Movimientos recientes</h2>
+        <ul id="listaMovimientos"></ul>
+      </section>
+    </main>
+  </div>
+
+  <!-- PANTALLA 2: INTERFAZ PARA SUMAR O RESTAR -->
+  <div id="pantallaOperacion" class="pantalla oculto">
+    <header id="headerOperacion">
+      <button id="btnVolver" class="btn-volver">← Volver</button>
+      <h2 id="tituloOperacion">Sumar dinero</h2>
+    </header>
+
+    <main class="form-operacion">
+      <label for="inputMonto">Monto</label>
+      <input type="number" id="inputMonto" inputmode="decimal" step="0.01" min="0.01" placeholder="0.00">
+
+      <label for="inputConcepto">Concepto</label>
+      <input type="text" id="inputConcepto" placeholder="Ej. Pago recibido, Comida, Premio...">
+
+      <p id="mensajeError" class="error oculto"></p>
+
+      <button id="btnConfirmar" class="btn-confirmar">Confirmar</button>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
